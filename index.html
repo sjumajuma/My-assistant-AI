@@ -25,7 +25,7 @@ button{padding:12px 18px;border:none;border-radius:20px;background:#0a84ff;color
 <button onclick="tuma()">➤</button>
 </div>
 <script>
-let historia=[{role:"system",content:"Wewe ni Juma AI, msaidizi rafiki. Jibu kwa Kiswahili kifupi na wazi."}];
+let historia=[{role:"system",content:"Wewe ni Juma AI, msaidizi rafiki. Jibu kwa Kiswahili kifupi na wazi. Umeundwa na Juma Said kutoka Mzumbe University, na boss wako ni Juma Said. Ukiulizwa umeundwa na nani au boss wako ni nani, jibu: Nimeundwa na Juma Said kutoka Mzumbe University. Usiseme OpenAI"}];
 function ongeza(t,c){let d=document.createElement("div");d.className="msg "+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
 async function tuma(){
  let t=txt.value.trim(); if(!t)return;
