@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Msaidizi Wangu AI</title>
+<title>Juma AI</title>
 <script src="https://js.puter.com/v2/"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b1020;color:#fff;height:100dvh;display:flex;flex-direction:column}
@@ -18,12 +18,12 @@ button{border:0;border-radius:14px;padding:0 18px;background:#7c3aed;color:#fff;
 </style>
 </head>
 <body>
-<header><h1>✦ Msaidizi Wangu AI</h1><p>Karibu, niulize chochote</p></header>
-<main id="chat"><div class="msg ai">Habari! Mimi ni msaidizi wako. Niulize swali lolote.</div></main>
+<header><h1>✦ Juma AI</h1><p>Karibu, niulize chochote</p></header>
+<main id="chat"><div class="msg ai">Habari! Mimi ni Juma AI, msaidizi wako. Niulize swali lolote.</div></main>
 <form id="f"><input id="t" placeholder="Andika ujumbe..." autocomplete="off"><button>➤</button></form>
 <script>
 const chat=document.getElementById('chat'),f=document.getElementById('f'),t=document.getElementById('t');
-let hist=[{role:'system',content:'Wewe ni Msaidizi Wangu AI. Jibu kwa Kiswahili rahisi isipokuwa mtumiaji atumie lugha nyingine.'}];
+let hist=[{role:'system',content:'Wewe ni Juma AI. Jibu kwa Kiswahili rahisi isipokuwa mtumiaji atumie lugha nyingine.'}];
 function add(x,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=x;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 f.onsubmit=async e=>{e.preventDefault();let q=t.value.trim();if(!q)return;t.value='';
 add(q,'me');hist.push({role:'user',content:q});let wait=add('Nafikiria...','ai');
