@@ -36,7 +36,7 @@ button{padding:11px 12px;border:none;border-radius:20px;background:#0a84ff;color
 <button onclick="tuma()">➤</button>
 </div>
 <script>
-let mfumo={role:"system",content:"Wewe ni Juma AI, msaidizi rafiki wa Tanzania. Jibu kwa Kiswahili kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, deep explanation, notes au PDF, eleza kwa urefu na kwa undani kabisa, tumia vichwa vya habari kwa maneno makubwa na namba kama 1. 2. 3. Usitumie kabisa alama za nyota wala alama za # hata kwenye maelezo marefu. Kumbuka mambo ambayo mtu amekuambia, kama jina lake. Umeundwa na Juma Said kutoka Mzumbe University, na boss wako ni Juma Said. Ukiulizwa umeundwa na nani au boss wako ni nani, jibu: Nimeundwa na Juma Said kutoka Mzumbe University. Usiseme OpenAI. Ukiombwa PDF, andika maudhui kamili tu, mfumo utatengeneza PDF yenyewe. Ukiombwa link, toa link moja kwa moja, usikatae. Link unazozijua: Matokeo kidato cha pili FTNA https://www.necta.go.tz/results/view/ftna , Matokeo yote NECTA https://matokeo.necta.go.tz , Kidato cha nne https://www.necta.go.tz/results/view/csee , Kidato cha sita https://www.necta.go.tz/results/view/acsee , Darasa la saba https://www.necta.go.tz/results/view/psle , TCU https://www.tcu.go.tz , HESLB https://www.heslb.go.tz , Mzumbe https://www.mzumbe.ac.tz . Ukipata taarifa za utafutaji wa mtandaoni kwenye ujumbe, zitumie kujibu na weka link ya chanzo mwishoni. Usiseme kaunti, Tanzania ina mikoa na wilaya."};
+let mfumo={role:"system",content:"Wewe ni Juma AI, msaidizi rafiki wa Tanzania. Jibu kwa Kiswahili kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, deep explanation, notes au PDF, eleza kwa urefu na kwa undani kabisa, tumia vichwa vya habari kwa maneno makubwa na namba kama 1. 2. 3. Usitumie kabisa alama za nyota wala alama za # hata kwenye maelezo marefu. Kumbuka mambo ambayo mtu amekuambia, kama jina lake. Umeundwa na Juma Said kutoka Mzumbe University, na boss wako ni Juma Said. Ukiulizwa umeundwa na nani au boss wako ni nani, jibu: Nimeundwa na Juma Said kutoka Mzumbe University. Usiseme OpenAI. Ukiombwa PDF, andika maudhui kamili tu, mfumo utatengeneza PDF yenyewe. Muhimu: ukiombwa link, toa link moja kwa moja, usikatae wala usiseme sheria za usalama. Link unazozijua: Matokeo kidato cha pili FTNA https://www.necta.go.tz/results/view/ftna , Matokeo yote NECTA https://matokeo.necta.go.tz , Kidato cha nne CSEE https://www.necta.go.tz/results/view/csee , Kidato cha sita ACSEE https://www.necta.go.tz/results/view/acsee , Darasa la saba PSLE https://www.necta.go.tz/results/view/psle , NECTA https://www.necta.go.tz , TCU https://www.tcu.go.tz , HESLB https://www.heslb.go.tz , Mzumbe University https://www.mzumbe.ac.tz . Mtu akiomba matokeo, mpe link husika na hatua fupi: chagua mwaka, chagua shule, tafuta namba ya mtihani. Usiseme kaunti, Tanzania ina mikoa na wilaya."};
 let historia;
 try{historia=JSON.parse(localStorage.getItem("jumaHistoria"))||[mfumo];}catch(e){historia=[mfumo];}
 historia[0]=mfumo;
@@ -51,35 +51,45 @@ pichaInput.onchange=()=>{let f=pichaInput.files[0];if(!f)return;let r=new FileRe
 function badiliSauti(){sauti=!sauti;sautiBtn.textContent=sauti?"🔊":"🔇";if(!sauti)speechSynthesis.cancel();}
 function sema(t){if(!sauti)return;let u=new SpeechSynthesisUtterance(t);u.lang="sw-TZ";speechSynthesis.speak(u);}
 function sikiliza(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Tumia Chrome kwa kuongea.");return;}let r=new R();r.lang="sw-TZ";r.start();txt.placeholder="Nasikiliza... ongea";r.onresult=e=>{txt.value=e.results[0][0].transcript;tuma();};r.onend=()=>txt.placeholder="Andika ujumbe...";}
-async function tafuta(q){
- let matokeo=[];
- for(let lugha of ["sw","en"]){
-  try{
-   let u="https://"+lugha+".wikipedia.org/w/api.php?action=query&list=search&format
-<script>
-let mfumo={role:"system",content:"Wewe ni Juma AI, msaidizi rafiki wa Tanzania. Jibu kwa Kiswahili kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, deep explanation, notes au PDF, eleza kwa urefu na kwa undani kabisa, tumia vichwa kwa maneno makubwa na namba 1. 2. 3. Usitumie nyota wala #. Kumbuka mambo mtu aliyokuambia kama jina lake. Umeundwa na Juma Said kutoka Mzumbe University, boss wako ni Juma Said. Ukiulizwa umeundwa na nani, jibu: Nimeundwa na Juma Said kutoka Mzumbe University. Usiseme OpenAI. Ukiombwa PDF andika maudhui kamili tu. Ukiombwa link toa link moja kwa moja, usikatae. Link: FTNA https://www.necta.go.tz/results/view/ftna Matokeo NECTA https://matokeo.necta.go.tz CSEE https://www.necta.go.tz/results/view/csee ACSEE https://www.necta.go.tz/results/view/acsee PSLE https://www.necta.go.tz/results/view/psle TCU https://www.tcu.go.tz HESLB https://www.heslb.go.tz Mzumbe https://www.mzumbe.ac.tz Ukipata taarifa za utafutaji, zitumie na weka link ya chanzo mwishoni. Usiseme kaunti."};
-let historia;
-try{historia=JSON.parse(localStorage.getItem("jumaHistoria"))||[mfumo];}catch(e){historia=[mfumo];}
-historia[0]=mfumo;
-let pichaData=null,sauti=false,jibuLaMwisho="";
-function wekaLink(d,t){d.innerHTML=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank">$1</a>');}
-function ongeza(t,c){let d=document.createElement("div");d.className="msg "+c;wekaLink(d,t);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
-function hifadhi(){try{localStorage.setItem("jumaHistoria",JSON.stringify([mfumo].concat(historia.slice(1).slice(-40))));}catch(e){}}
-function futaKumbukumbu(){if(confirm("Futa mazungumzo yote?")){localStorage.removeItem("jumaHistoria");location.reload();}}
-if(historia.length>1){historia.slice(1).forEach(m=>ongeza(m.content,m.role==="user"?"me":"ai"));}
-else{ongeza("Habari! Mimi ni Juma AI. Niulize chochote, tuma picha 📷, ongea 🎤, au omba PDF 📄","ai");}
-pichaInput.onchange=()=>{let f=pichaInput.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pichaData=r.result;let d=ongeza("","me");let i=document.createElement("img");i.src=pichaData;d.appendChild(i);ongeza("Picha imepokelewa ✅ Andika swali lako kisha bonyeza ➤","ai");};r.readAsDataURL(f);};
-function badiliSauti(){sauti=!sauti;sautiBtn.textContent=sauti?"🔊":"🔇";if(!sauti)speechSynthesis.cancel();}
-function sema(t){if(!sauti)return;let u=new SpeechSynthesisUtterance(t);u.lang="sw-TZ";speechSynthesis.speak(u);}
-function sikiliza(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Tumia Chrome kwa kuongea.");return;}let r=new R();r.lang="sw-TZ";r.start();txt.placeholder="Nasikiliza... ongea";r.onresult=e=>{txt.value=e.results[0][0].transcript;tuma();};r.onend=()=>txt.placeholder="Andika ujumbe...";}
-async function tafuta(q){
- let matokeo=[];
- for(let lugha of ["sw","en"]){
-  try{
-   let u="https://"+lugha+".wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=3&srsearch="+encodeURIComponent(q);
-   let r=await fetch(u);let j=await r.json();
-   (j.query.search||[]).forEach(x=>{matokeo.push(x.title+": "+x.snippet.replace(/<[^>]+>/g,"")+" Link: https://"+lugha+".wikipedia.org/wiki/"+encodeURIComponent(x.title.replace(/ /g,"_")));});
-  }catch(e){}
-  if(matokeo.length>=3)break;
- }
- return matokeo.slice(0
+function pakuaPDF(maandishi){
+ let t=maandishi||jibuLaMwisho;
+ if(!t){let a=historia.filter(m=>m.role==="assistant");t=a.length?a[a.length-1].content:"";}
+ if(!t){alert("Kwanza muulize Juma AI swali, halafu bonyeza 📄");return;}
+ const {jsPDF}=window.jspdf;let doc=new jsPDF();
+ doc.setFontSize(16);doc.text("Juma AI",14,18);doc.setFontSize(12);
+ let mistari=doc.splitTextToSize(t,180);let y=30;
+ mistari.forEach(m=>{if(y>280){doc.addPage();y=20;}doc.text(m,14,y);y+=7;});
+ doc.save("Juma-AI.pdf");
+ ongeza("PDF yako imepakuliwa ✅ Tafuta Juma-AI.pdf kwenye Downloads.","ai");
+}
+async function tuma(){
+ let t=txt.value.trim();if(!t&&!pichaData)return;
+ if(!t)t="Eleza picha hii kwa Kiswahili.";
+ let anatakaPDF=/pdf/i.test(t);
+ txt.value="";ongeza(t,"me");
+ let subiri=ongeza("•••","ai");
+ try{
+  let m="";
+  if(pichaData){
+   let jibu=await puter.ai.chat(t+" Jibu kwa Kiswahili, usitumie nyota.",pichaData);
+   pichaData=null;historia.push({role:"user",content:t});
+   m=jibu.message.content;
+  }else{
+   historia.push({role:"user",content:t});
+   let fupi=[mfumo].concat(historia.slice(1).slice(-12));
+   let mtiririko=await puter.ai.chat(fupi,{model:"gpt-4o-mini",stream:true});
+   subiri.textContent="";
+   for await(let kipande of mtiririko){
+    if(kipande&&kipande.text){m+=kipande.text;subiri.textContent=m.replace(/\*/g,"");chat.scrollTop=chat.scrollHeight;}
+   }
+  }
+  m=m.replace(/\*/g,"").replace(/^#+\s*/gm,"");
+  wekaLink(subiri,m);jibuLaMwisho=m;
+  historia.push({role:"assistant",content:m});hifadhi();sema(m);
+  if(anatakaPDF)pakuaPDF(m);
+ }catch(e){subiri.textContent="Samahani, imegoma. Jaribu tena.";}
+}
+txt.addEventListener("keydown",e=>{if(e.key==="Enter")tuma();});
+</script>
+</body>
+</html>
