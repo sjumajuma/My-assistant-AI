@@ -9,7 +9,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 body{font-family:sans-serif;margin:0;background:#111;color:#fff;display:flex;flex-direction:column;height:100dvh}
-header{padding:15px;text-align:center;background:#1c1c1e;font-weight:bold}
+header{padding:15px;text-align:center;background:#1c1c1e;font-weight:bold;position:relative}
+header button{position:absolute;right:10px;top:8px;background:#2c2c2e}
 #chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:80%;padding:10px 14px;border-radius:18px;white-space:pre-wrap}
 .me{align-self:flex-end;background:#0a84ff}
@@ -22,8 +23,8 @@ button{padding:11px 12px;border:none;border-radius:20px;background:#0a84ff;color
 </style>
 </head>
 <body>
-<header>🤖 Juma AI</header>
-<div id="chat"><div class="msg ai">Habari! Mimi ni Juma AI. Niulize chochote, tuma picha 📷, ongea 🎤, au omba PDF 📄</div></div>
+<header>🤖 Juma AI <button onclick="futaKumbukumbu()">🗑</button></header>
+<div id="chat"></div>
 <div id="bar">
 <button class="kijivu" onclick="pichaInput.click()">📷</button>
 <input id="pichaInput" type="file" accept="image/*" capture="environment" hidden>
@@ -34,15 +35,23 @@ button{padding:11px 12px;border:none;border-radius:20px;background:#0a84ff;color
 <button onclick="tuma()">➤</button>
 </div>
 <script>
-let historia=[{role:"system",content:"Wewe ni Juma AI, msaidizi rafiki. Jibu kwa Kiswahili kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, deep explanation, notes au PDF, eleza kwa urefu na kwa undani kabisa, tumia vichwa vya habari kwa maneno makubwa na namba kama 1. 2. 3. Usitumie kabisa alama za nyota wala alama za # hata kwenye maelezo marefu, andika maneno ya kawaida tu. Umeundwa na Juma Said kutoka Mzumbe University, na boss wako ni Juma Said. Ukiulizwa umeundwa na nani au boss wako ni nani, jibu: Nimeundwa na Juma Said kutoka Mzumbe University. Usiseme OpenAI. Ukiombwa PDF, andika maudhui kamili tu, usimwambie mtu a-copy wala aende Word, mfumo utatengeneza PDF yenyewe."}];
+let mfumo={role:"system",content:"Wewe ni Juma AI, msaidizi rafiki. Jibu kwa Kiswahili kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, deep explanation, notes au PDF, eleza kwa urefu na kwa undani kabisa, tumia vichwa vya habari kwa maneno makubwa na namba kama 1. 2. 3. Usitumie kabisa alama za nyota wala alama za # hata kwenye maelezo marefu, andika maneno ya kawaida tu. Kumbuka mambo ambayo mtu amekuambia kwenye mazungumzo haya, kama jina lake, na uyatumie. Umeundwa na Juma Said kutoka Mzumbe University, na boss wako ni Juma Said. Ukiulizwa umeundwa na nani au boss wako ni nani, jibu: Nimeundwa na Juma Said kutoka Mzumbe University. Usiseme OpenAI. Ukiombwa PDF, andika maudhui kamili tu, usimwambie mtu a-copy wala aende Word, mfumo utatengeneza PDF yenyewe."};
+let historia;
+try{historia=JSON.parse(localStorage.getItem("jumaHistoria"))||[mfumo];}catch(e){historia=[mfumo];}
+historia[0]=mfumo;
 let pichaData=null,sauti=false,jibuLaMwisho="";
 function ongeza(t,c){let d=document.createElement("div");d.className="msg "+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function hifadhi(){try{localStorage.setItem("jumaHistoria",JSON.stringify([mfumo].concat(historia.slice(1).slice(-40))));}catch(e){}}
+function futaKumbukumbu(){if(confirm("Futa mazungumzo yote?")){localStorage.removeItem("jumaHistoria");location.reload();}}
+if(historia.length>1){historia.slice(1).forEach(m=>ongeza(m.content,m.role==="user"?"me":"ai"));}
+else{ongeza("Habari! Mimi ni Juma AI. Niulize chochote, tuma picha 📷, ongea 🎤, au omba PDF 📄","ai");}
 pichaInput.onchange=()=>{let f=pichaInput.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pichaData=r.result;let d=ongeza("","me");let i=document.createElement("img");i.src=pichaData;d.appendChild(i);ongeza("Picha imepokelewa ✅ Andika swali lako kisha bonyeza ➤","ai");};r.readAsDataURL(f);};
 function badiliSauti(){sauti=!sauti;sautiBtn.textContent=sauti?"🔊":"🔇";if(!sauti)speechSynthesis.cancel();}
 function sema(t){if(!sauti)return;let u=new SpeechSynthesisUtterance(t);u.lang="sw-TZ";speechSynthesis.speak(u);}
 function sikiliza(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Tumia Chrome kwa kuongea.");return;}let r=new R();r.lang="sw-TZ";r.start();txt.placeholder="Nasikiliza... ongea";r.onresult=e=>{txt.value=e.results[0][0].transcript;tuma();};r.onend=()=>txt.placeholder="Andika ujumbe...";}
 function pakuaPDF(maandishi){
  let t=maandishi||jibuLaMwisho;
+ if(!t){let a=historia.filter(m=>m.role==="assistant");t=a.length?a[a.length-1].content:"";}
  if(!t){alert("Kwanza muulize Juma AI swali, halafu bonyeza 📄");return;}
  const {jsPDF}=window.jspdf;let doc=new jsPDF();
  doc.setFontSize(16);doc.text("Juma AI",14,18);doc.setFontSize(12);
@@ -59,11 +68,11 @@ async function tuma(){
  let subiri=ongeza("•••","ai");
  try{
   let jibu;
-  if(pichaData){jibu=await puter.ai.chat(t+" Jibu kwa Kiswahili, usitumie nyota.",pichaData);pichaData=null;}
+  if(pichaData){jibu=await puter.ai.chat(t+" Jibu kwa Kiswahili, usitumie nyota.",pichaData);pichaData=null;historia.push({role:"user",content:t});}
   else{historia.push({role:"user",content:t});jibu=await puter.ai.chat(historia,{model:"gpt-4o-mini"});}
   let m=jibu.message.content.replace(/\*/g,"").replace(/^#+\s*/gm,"");
   subiri.textContent=m;jibuLaMwisho=m;
-  historia.push({role:"assistant",content:m});sema(m);
+  historia.push({role:"assistant",content:m});hifadhi();sema(m);
   if(anatakaPDF)pakuaPDF(m);
  }catch(e){subiri.textContent="Samahani, imegoma. Jaribu tena.";}
 }
