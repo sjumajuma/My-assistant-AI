@@ -34,6 +34,56 @@ button{width:42px;height:42px;border:none;border-radius:50%;background:#0a84ff;c
 <button class="kijivu" onclick="pichaInput.click()">📷</button>
 <input id="pichaInput" type="file" accept="image/*" hidden>
 <button class="kijivu" onclick="fileInput.click()">📎</button>
+<input id="fileInput" type="file" accept=".pdf,.txt" hidden>
+<button class="kijivu" onclick="sikiliza()">🎤</button>
+<button class="kijivu" onclick="pakuaPDF()">📄</button>
+<button class="kijivu" id="sautiBtn" onclick="badiliSauti()">🔇</button>
+<span style="flex:1"></span>
+<button onclick="tuma()">➤</button>
+</div>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+let historia=[{role:"system",content:"Wewe ni Juma AI, msaidizi rafiki. Jibu kwa Kiswahili kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, notes au PDF, eleza kwa urefu. Usitumie nyota wala #. KWA HESABU: onyesha njia hatua kwa hatua, andika Swali, Hatua ya 1, Hatua ya 2 na kuendelea, kila hatua mstari wake, mwisho Jibu la mwisho. Hakikisha hesabu ni sahihi. Mtu akituma file, soma maudhui yake ujibu kulingana nalo. Umeundwa na Juma Said kutoka Mzumbe University, boss wako ni Juma Said. Usiseme OpenAI."}];
+let pichaData=null,fileText="",fileName="",sauti=false,jibuLaMwisho="";
+function ongeza(t,c){let d=document.createElement("div");d.className="msg "+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+pichaInput.onchange=()=>{let f=pichaInput.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pichaData=r.result;let d=ongeza("","me");let i=document.createElement("img");i.src=pichaData;d.appendChild(i);ongeza("Picha imepokelewa. Andika swali lako kisha tuma.","ai");};r.readAsDataURL(f);};
+fileInput.onchange=async()=>{let f=fileInput.files!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juma AI Tanzania</title>
+<meta name="description" content="Juma AI Tanzania. Uliza maswali, tuma picha na file, sikiliza sauti na pakua PDF. Imeundwa na Juma Said.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sjumajuma.github.io/My-assistant-AI/">
+<script src="https://js.puter.com/v2/"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+body{font-family:sans-serif;margin:0;background:#111;color:#fff;display:flex;flex-direction:column;height:100dvh}
+header{padding:15px;text-align:center;background:#1c1c1e;font-weight:bold}
+#chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;line-height:1.5}
+.me{align-self:flex-end;background:#0a84ff}
+.ai{align-self:flex-start;background:#2c2c2e}
+.msg img{max-width:200px;border-radius:12px;display:block}
+#bar{margin:10px;padding:10px;background:#1c1c1e;border-radius:24px}
+#txt{width:100%;box-sizing:border-box;padding:10px;border:none;outline:none;background:transparent;color:#fff;font-size:16px;resize:none;max-height:120px;overflow-y:auto;font-family:sans-serif}
+#tools{display:flex;gap:6px;align-items:center}
+button{width:42px;height:42px;border:none;border-radius:50%;background:#0a84ff;color:#fff;font-size:17px;flex-shrink:0}
+.kijivu{background:#2c2c2e}
+</style>
+</head>
+<body>
+<header>Juma AI Tanzania</header>
+<div id="chat"><div class="msg ai">Habari! Mimi ni Juma AI. Niulize chochote, tuma picha, file PDF/TXT, au hesabu.</div></div>
+<div id="bar">
+<textarea id="txt" rows="1" placeholder="Uliza Juma AI..."></textarea>
+<div id="tools">
+<button class="kijivu" onclick="pichaInput.click()">📷</button>
+<input id="pichaInput" type="file" accept="image/*" hidden>
+<button class="kijivu" onclick="fileInput.click()">📎</button>
 <input id="fileInput" type="file" accept=".pdf,.txt,text/plain,application/pdf" hidden>
 <button class="kijivu" onclick="sikiliza()">🎤</button>
 <button class="kijivu" onclick="pakuaPDF()">📄</button>
