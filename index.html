@@ -90,6 +90,15 @@ async function tuma(){
  }
 }
 txt.addEventListener("keydown",e=>{if(e.key==="Enter")tuma();});
+</script><script>
+const chatBox = document.getElementById('chat') || document.getElementById('messages') || document.getElementById('chatBox') || document.getElementById('chat-container');
+if (chatBox) {
+  const saved = localStorage.getItem('jumaChat');
+  if (saved) chatBox.innerHTML = saved;
+  new MutationObserver(() => {
+    localStorage.setItem('jumaChat', chatBox.innerHTML);
+  }).observe(chatBox, {childList:true, subtree:true});
+}
 </script>
 </body>
 </html>
