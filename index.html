@@ -56,17 +56,34 @@ async function tuma(){
  if(!t)t="Eleza picha hii.";
  let anatakaPDF=/pdf/i.test(t);
  txt.value="";ongeza(t,"me");
- let subiri=ongeza("•••","ai");
+ let subiri=null,m="";
+ function onyesha(){
+  if(!subiri)subiri=ongeza("","ai");
+  subiri.textContent=m.replace(/\*/g,"").replace(/^#+\s*/gm,"");
+  chat.scrollTop=chat.scrollHeight;
+ }
  try{
-  let jibu;
-  if(pichaData){jibu=await puter.ai.chat(t+" Reply in the same language as my message. Usitumie nyota.",pichaData);pichaData=null;}
-  else{historia.push({role:"user",content:t});jibu=await puter.ai.chat(historia,{model:"gpt-4o-mini"});}
-  let m=jibu.message.content.replace(/\*/g,"").replace(/^#+\s*/gm,"");
-  subiri.textContent=m;jibuLaMwisho=m;
+  if(pichaData){
+   let jibu=await puter.ai.chat(t+" Reply in the same language as my message. Usitumie nyota.",pichaData);
+   pichaData=null;m=jibu.message.content;onyesha();
+  }else{
+   historia.push({role:"user",content:t});
+   historia=[historia[0],...historia.slice(-10)];
+   let mkondo=await puter.ai.chat(historia,{model:"gpt-4o-mini",stream:true});
+   for await(let kipande of mkondo){
+    if(kipande&&kipande.text){m+=kipande.text;onyesha();}
+   }
+  }
+  m=m.replace(/\*/g,"").replace(/^#+\s*/gm,"");
+  jibuLaMwisho=m;
   historia.push({role:"assistant",content:m});sema(m);
   if(anatakaPDF)pakuaPDF(m);
- }catch(e){subiri.textContent="Samahani, imegoma. Jaribu tena.";}
+ }catch(e){
+  if(!subiri)subiri=ongeza("","ai");
+  subiri.textContent="Samahani, imegoma. Jaribu tena.";
+ }
 }
+
 txt.addEventListener("keydown",e=>{if(e.key==="Enter")tuma();});
 </script>
 </body>
