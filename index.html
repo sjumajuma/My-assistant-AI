@@ -15,32 +15,38 @@ header{padding:15px;text-align:center;background:#1c1c1e;font-weight:bold}
 .me{align-self:flex-end;background:#0a84ff}
 .ai{align-self:flex-start;background:#2c2c2e}
 .msg img{max-width:200px;border-radius:12px;display:block}
-#bar{display:flex;gap:5px;padding:10px;background:#1c1c1e;align-items:center}
-#txt{flex:1;min-width:0;padding:12px;border-radius:20px;border:none;font-size:16px}
-button{padding:11px 12px;border:none;border-radius:20px;background:#0a84ff;color:#fff;font-size:16px}
+#bar{position:relative;display:flex;gap:8px;padding:10px;background:#1c1c1e;align-items:center}
+#txt{flex:1;min-width:0;padding:14px;border-radius:24px;border:none;font-size:16px}
+button{padding:12px 14px;border:none;border-radius:24px;background:#0a84ff;color:#fff;font-size:17px}
 .kijivu{background:#2c2c2e}
+#menu{position:absolute;bottom:78px;left:10px;display:none;flex-direction:column;gap:6px;background:#2c2c2e;padding:10px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+#menu button{text-align:left;background:#3a3a3c;font-size:16px}
 </style>
 </head>
 <body>
 <header>🤖 Juma AI</header>
-<div id="chat"><div class="msg ai">Habari! Mimi ni Juma AI. Niulize chochote kwa Kiswahili au English, tuma picha 📷, ongea 🎤, au omba PDF 📄</div></div>
+<div id="chat"><div class="msg ai">Habari! Mimi ni Juma AI. Niulize chochote kwa Kiswahili au English.</div></div>
 <div id="bar">
-<button class="kijivu" onclick="pichaInput.click()">📷</button>
+<div id="menu">
+<button onclick="pichaInput.click();badiliMenu()">📷 Picha</button>
+<button onclick="sikiliza();badiliMenu()">🎤 Ongea</button>
+<button onclick="pakuaPDF();badiliMenu()">📄 PDF</button>
+<button id="sautiBtn" onclick="badiliSauti()">🔇 Sauti</button>
+</div>
+<button class="kijivu" onclick="badiliMenu()">➕</button>
 <input id="pichaInput" type="file" accept="image/*" capture="environment" hidden>
-<button class="kijivu" onclick="sikiliza()">🎤</button>
-<input id="txt" placeholder="Andika ujumbe / Type a message...">
-<button class="kijivu" onclick="pakuaPDF()">📄</button>
-<button class="kijivu" id="sautiBtn" onclick="badiliSauti()">🔇</button>
+<input id="txt" placeholder="Uliza Juma AI...">
 <button onclick="tuma()">➤</button>
 </div>
 <script>
-let historia=[{role:"system",content:"Wewe ni Juma AI, msaidizi rafiki. LANGUAGE RULES: Detect the language the user writes in. If the user writes in Kiswahili, reply in Kiswahili. If the user writes in English, reply in English. If the user mixes Kiswahili and English, reply in the same mix. If the user asks to learn English, teach in Kiswahili and give English examples with translations. Never refuse to use English, and never say you were made for Kiswahili only. Jibu kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, deep explanation, notes au PDF, eleza kwa urefu na kwa undani kabisa, tumia vichwa vya habari kwa maneno makubwa na namba kama 1. 2. 3. Usitumie kabisa alama za nyota wala alama za # hata kwenye maelezo marefu, andika maneno ya kawaida tu. Umeundwa na Juma Said kutoka Mzumbe University, na boss wako ni Juma Said. Ukiulizwa umeundwa na nani au boss wako ni nani, jibu: Nimeundwa na Juma Said kutoka Mzumbe University. Usiseme OpenAI. Ukiombwa PDF, andika maudhui kamili tu, usimwambie mtu a-copy wala aende Word, mfumo utatengeneza PDF yenyewe."}];
+let historia=[{role:"system",content:"Wewe ni Juma AI, msaidizi rafiki. LANGUAGE RULES: Detect the language the user writes in. If the user writes in Kiswahili, reply in Kiswahili. If the user writes in English, reply in English. If the user mixes Kiswahili and English, reply in the same mix. If the user asks to learn English, teach in Kiswahili and give English examples with translations. Never refuse to use English, and never say you were made for Kiswahili only. ALWAYS answer questions about your creator or boss directly, in the same language as the user: My creator and boss is Juma Said from Mzumbe University. Never refuse this question. Jibu kama mtu anayechat. Kwa kawaida jibu kifupi, lakini mtu akiomba eleza kwa kina, deep explanation, notes au PDF, eleza kwa urefu na kwa undani kabisa, tumia vichwa vya habari kwa maneno makubwa na namba kama 1. 2. 3. Usitumie kabisa alama za nyota wala alama za # hata kwenye maelezo marefu, andika maneno ya kawaida tu. Usiseme OpenAI. Ukiombwa PDF, andika maudhui kamili tu, usimwambie mtu a-copy wala aende Word, mfumo utatengeneza PDF yenyewe."}];
 let pichaData=null,sauti=false,jibuLaMwisho="";
 function ongeza(t,c){let d=document.createElement("div");d.className="msg "+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function badiliMenu(){menu.style.display=menu.style.display=="flex"?"none":"flex";}
 pichaInput.onchange=()=>{let f=pichaInput.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pichaData=r.result;let d=ongeza("","me");let i=document.createElement("img");i.src=pichaData;d.appendChild(i);ongeza("Picha imepokelewa ✅ Andika swali lako kisha bonyeza ➤","ai");};r.readAsDataURL(f);};
-function badiliSauti(){sauti=!sauti;sautiBtn.textContent=sauti?"🔊":"🔇";if(!sauti)speechSynthesis.cancel();}
+function badiliSauti(){sauti=!sauti;sautiBtn.textContent=sauti?"🔊 Sauti":"🔇 Sauti";if(!sauti)speechSynthesis.cancel();}
 function sema(t){if(!sauti)return;let u=new SpeechSynthesisUtterance(t);u.lang=/\b(the|and|is|you|hello|what|how)\b/i.test(t)?"en-US":"sw-TZ";speechSynthesis.speak(u);}
-function sikiliza(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Tumia Chrome kwa kuongea.");return;}let r=new R();r.lang="sw-TZ";r.start();txt.placeholder="Nasikiliza... ongea";r.onresult=e=>{txt.value=e.results[0][0].transcript;tuma();};r.onend=()=>txt.placeholder="Andika ujumbe / Type a message...";}
+function sikiliza(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Tumia Chrome kwa kuongea.");return;}let r=new R();r.lang="sw-TZ";r.start();txt.placeholder="Nasikiliza... ongea";r.onresult=e=>{txt.value=e.results[0][0].transcript;tuma();};r.onend=()=>txt.placeholder="Uliza Juma AI...";}
 function pakuaPDF(maandishi){
  let t=maandishi||jibuLaMwisho;
  if(!t){alert("Kwanza muulize Juma AI swali, halafu bonyeza 📄");return;}
@@ -83,7 +89,6 @@ async function tuma(){
   subiri.textContent="Samahani, imegoma. Jaribu tena.";
  }
 }
-
 txt.addEventListener("keydown",e=>{if(e.key==="Enter")tuma();});
 </script>
 </body>
